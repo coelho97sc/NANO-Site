@@ -189,7 +189,7 @@ export const pt: Copy = {
     ],
     caveatStrong: "LOCAL refere-se ao modelo de linguagem.",
     caveat:
-      "As respostas faladas enviam texto à Microsoft, mesmo em LOCAL. Pedidos de navegação web também usam a rede. Em AUTO, mais do que um provedor pode receber o pedido durante o failover.",
+      "Com a voz por omissão, as respostas faladas enviam texto à Microsoft, mesmo em LOCAL; uma voz offline que podes instalar passa a ser a primeira escolha em LOCAL. Pedidos de navegação web também usam a rede. Em AUTO, mais do que um provedor pode receber o pedido durante o failover.",
     caveatLink: "Ler mais sobre privacidade",
   },
   brain: {
@@ -287,7 +287,7 @@ export const pt: Copy = {
     securityLink: "Segurança",
     disclosure: "O que devo saber sobre voz, memória e ferramentas?",
     disclosureText: [
-      "As respostas faladas usam Microsoft Edge TTS: o texto a ler sai do computador em todos os modos. Podes desligá-las em Definições → Voz. A transcrição, quando configurada, é local.",
+      "Por omissão, as respostas faladas usam Microsoft Edge TTS: o texto a ler sai do computador. Podes instalar uma voz offline, que o modo LOCAL usa primeiro, ou desligar as respostas faladas em Definições → Voz. A voz ElevenLabs, com a tua chave, é opcional e também envia o texto para fora. A transcrição, quando configurada, é local.",
       "Resultados de ferramentas, como texto de um ficheiro ou da área de transferência, podem integrar o contexto enviado ao provedor. Apagar uma conversa não apaga as memórias de longo prazo extraídas dela: estas são geridas à parte, na Memória.",
       "Ver o ecrã está desligado até o ligares em Definições → Privacidade, e pergunta sempre. Em AUTO e CLOUD a imagem vai para o teu provedor de visão na cloud; em LOCAL só um modelo no teu PC a vê.",
     ],
@@ -323,7 +323,7 @@ export const pt: Copy = {
         status: "AGORA",
         current: true,
         title: `Beta ${site.version}`,
-        text: "“Ei Nano” pela voz, uma ilha escondida até ser precisa, um Segundo Cérebro em 3D, investigação profunda com fontes, memória de conversas antigas, a câmara do telemóvel, acesso cifrado fora de casa e atualizações automáticas.",
+        text: "“Ei Nano” pela voz, uma ilha escondida até ser precisa, um Segundo Cérebro em 3D, investigação profunda com fontes, memória de conversas antigas, a câmara do telemóvel, acesso cifrado fora de casa e atualizações automáticas. A atualização mais recente traz um NANO que fala primeiro sem ser chato, várias tarefas de uma vez, uma voz natural offline e a correção do reconhecimento de voz.",
       },
       {
         status: "A SEGUIR",
@@ -360,7 +360,7 @@ export const pt: Copy = {
       },
       {
         q: "Funciona sem internet?",
-        a: "Em LOCAL, o modelo de linguagem corre no teu PC através do Ollama, por isso o chat funciona offline depois de instalares o Ollama e um modelo. As respostas faladas e os pedidos web continuam a precisar de rede.",
+        a: "Em LOCAL, o modelo de linguagem corre no teu PC através do Ollama, por isso o chat funciona offline depois de instalares o Ollama e um modelo. Os pedidos web continuam a precisar de rede, e as respostas faladas também, a não ser que instales a voz offline.",
       },
       {
         q: "Que modelos de IA posso usar?",

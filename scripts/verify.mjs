@@ -7,6 +7,8 @@ const { chromium } = await import("@playwright/test");
 const { default: AxeBuilder } = await import("@axe-core/playwright");
 const baseUrl = process.env.VERIFY_URL || "http://127.0.0.1:3000";
 const output = resolve("artifacts");
+// The published release every download on the site must point at.
+const RELEASE = "0.4.0-beta.4";
 await mkdir(output, { recursive: true });
 const browser = await chromium.launch();
 const report = {
@@ -59,6 +61,34 @@ async function settleImages() {
             image.offsetParent !== null,
         )
         .map((image) => image.decode().catch(() => {})),
+    );
+  });
+}
+
+// Every link into a GitHub release (and the release notes file) must be RELEASE,
+// and no other version number may be left anywhere in the served page.
+async function checkRelease(path) {
+  const links = await page
+    .locator("a[href*='/releases/'], a[href*='RELEASE_NOTES_']")
+    .evaluateAll((anchors) => [...new Set(anchors.map((a) => a.href))]);
+  const html = await page.content();
+  const base = "https://github.com/coelho97sc/Nano_Assistant";
+  check(`Downloads and release links on ${path} are ${RELEASE}`, () => {
+    for (const url of [
+      `${base}/releases/download/v${RELEASE}/Nano-Setup-${RELEASE}-x64.exe`,
+      `${base}/releases/download/v${RELEASE}/NANO-Android-${RELEASE}.apk`,
+      `${base}/releases/download/v${RELEASE}/SHA256SUMS.txt`,
+      `${base}/releases/tag/v${RELEASE}`,
+      `${base}/blob/main/docs/RELEASE_NOTES_${RELEASE}.md`,
+    ])
+      assert.ok(links.includes(url), `missing ${url}`);
+    assert.deepEqual(
+      links.filter((url) => !url.includes(RELEASE)),
+      [],
+    );
+    assert.deepEqual(
+      [...new Set(html.match(/\d+\.\d+\.\d+-beta\.\d+/g))],
+      [RELEASE],
     );
   });
 }
@@ -116,11 +146,12 @@ try {
       document.querySelector('script[type="application/ld+json"]').textContent,
     ),
   }));
+  await checkRelease("/");
   check("SEO, social image and structured data", () => {
     assert.ok(metadata.description);
     assert.ok(metadata.ogImage?.includes("opengraph-image"));
     assert.equal(metadata.twitter, "summary_large_image");
-    assert.equal(metadata.schema[0].softwareVersion, "0.4.0-beta.3");
+    assert.equal(metadata.schema[0].softwareVersion, RELEASE);
     assert.equal(metadata.schema[1]["@type"], "FAQPage");
     // Site name for Google results, and a square favicon (Google ignores others).
     assert.equal(metadata.schema[2]["@type"], "WebSite");
@@ -394,6 +425,7 @@ try {
       document.querySelector('script[type="application/ld+json"]').textContent,
     )[1].mainEntity[0].name,
   }));
+  await checkRelease("/pt");
   check("Portuguese page at /pt", () => {
     assert.equal(portuguese.lang, "pt-PT");
     assert.match(portuguese.title, /Assistente pessoal/);

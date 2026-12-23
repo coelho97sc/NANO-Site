@@ -191,7 +191,7 @@ export const en = {
     ],
     caveatStrong: "LOCAL refers to the language model.",
     caveat:
-      "Spoken replies send text to Microsoft, even in LOCAL. Web browsing requests use the network too. In AUTO, more than one provider may receive a request during failover.",
+      "With the default voice, spoken replies send text to Microsoft, even in LOCAL; an offline voice you can install is used first in LOCAL. Web browsing requests use the network too. In AUTO, more than one provider may receive a request during failover.",
     caveatLink: "Read more about privacy",
   },
   brain: {
@@ -288,7 +288,7 @@ export const en = {
     securityLink: "Security",
     disclosure: "What should I know about voice, memory and tools?",
     disclosureText: [
-      "Spoken replies use Microsoft Edge TTS: the text to read leaves your computer in every mode. You can turn them off in Settings → Voice. Transcription, when set up, is local.",
+      "By default, spoken replies use Microsoft Edge TTS: the text to read leaves your computer. You can install an offline voice, which LOCAL mode uses first, or turn spoken replies off in Settings → Voice. An ElevenLabs voice, with your own key, is optional and also sends the text out. Transcription, when set up, is local.",
       "Tool results, such as text from a file or the clipboard, can become part of the context sent to the provider. Deleting a conversation does not delete the long-term memories taken from it: those are managed separately, in Memory.",
       "Seeing the screen is off until you turn it on in Settings → Privacy, and it asks every time. In AUTO and CLOUD the picture goes to your cloud vision provider; in LOCAL only a model on your PC sees it.",
     ],
@@ -323,7 +323,7 @@ export const en = {
         status: "NOW",
         current: true,
         title: `Beta ${site.version}`,
-        text: "“Hey Nano” by voice, an island that stays hidden until it is needed, a 3D Second Brain, deep research with sources, memory of old conversations, the phone camera, encrypted access away from home and automatic updates.",
+        text: "“Hey Nano” by voice, an island that stays hidden until it is needed, a 3D Second Brain, deep research with sources, memory of old conversations, the phone camera, encrypted access away from home and automatic updates. The latest update adds notices that speak first without nagging, several tasks in one go and an offline natural voice, and fixes speech recognition.",
       },
       {
         status: "NEXT",
@@ -360,7 +360,7 @@ export const en = {
       },
       {
         q: "Does it work without the internet?",
-        a: "In LOCAL mode, the language model runs on your PC through Ollama, so chat works offline once Ollama and a model are installed. Spoken replies and web requests still need the network.",
+        a: "In LOCAL mode, the language model runs on your PC through Ollama, so chat works offline once Ollama and a model are installed. Web requests still need the network, and so do spoken replies unless you install the offline voice.",
       },
       {
         q: "Which AI models can I use?",
