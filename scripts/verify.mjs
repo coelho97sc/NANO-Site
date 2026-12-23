@@ -93,6 +93,43 @@ async function checkRelease(path) {
   });
 }
 
+// Scrolled header: the menu keeps clear of the wordmark and the buttons stay
+// inside the bar. CI draws no scrollbar, so 1185, 1245 and 1263 stand for 1200,
+// 1260 and 1280 px screens with a Windows one.
+async function checkHeader(path) {
+  for (const width of [1001, 1185, 1245, 1263, 1280, 1366, 1440]) {
+    await page.setViewportSize({ width, height: 800 });
+    await page.evaluate(() =>
+      window.scrollTo({ top: 1500, behavior: "instant" }),
+    );
+    await page.waitForSelector(".is-scrolled");
+    const gaps = await page.evaluate(() => {
+      const box = (element) => element.getBoundingClientRect();
+      const all = (selector) => [...document.querySelectorAll(selector)];
+      const links = all(".desktop-nav a").map(box);
+      const actions = all(".nav-actions > *").map(box);
+      return {
+        wordmark:
+          Math.min(...links.map((link) => link.left)) -
+          Math.max(...all(".site-header .brand img").map((i) => box(i).right)),
+        buttons:
+          Math.min(...actions.map((action) => action.left)) -
+          Math.max(...links.map((link) => link.right)),
+        outside:
+          Math.max(...actions.map((action) => action.right)) -
+          box(document.querySelector(".nav-shell")).right,
+      };
+    });
+    check(`Header has room to breathe on ${path} at ${width}px`, () => {
+      assert.ok(gaps.wordmark >= 24, `wordmark gap ${gaps.wordmark}`);
+      assert.ok(gaps.buttons >= 24, `buttons gap ${gaps.buttons}`);
+      assert.ok(gaps.outside <= 0, `buttons outside by ${gaps.outside}`);
+    });
+  }
+  await page.setViewportSize({ width: 1440, height: 1000 });
+  await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
+}
+
 async function scrollAll() {
   for (const selector of [
     "#product",
@@ -147,6 +184,7 @@ try {
     ),
   }));
   await checkRelease("/");
+  await checkHeader("/");
   check("SEO, social image and structured data", () => {
     assert.ok(metadata.description);
     assert.ok(metadata.ogImage?.includes("opengraph-image"));
@@ -426,6 +464,7 @@ try {
     )[1].mainEntity[0].name,
   }));
   await checkRelease("/pt");
+  await checkHeader("/pt");
   check("Portuguese page at /pt", () => {
     assert.equal(portuguese.lang, "pt-PT");
     assert.match(portuguese.title, /Assistente pessoal/);
