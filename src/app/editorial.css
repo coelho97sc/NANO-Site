@@ -241,6 +241,29 @@ h3 {
 .desktop-nav a:hover {
   color: var(--accent);
 }
+/* The wordmark and the buttons never give up width: when the header is short on
+   room the menu gets tighter instead of running over "NANO". The limits are
+   measured with the longest menu (Portuguese) and a Windows scrollbar. */
+.brand-link,
+.nav-actions {
+  flex-shrink: 0;
+}
+.desktop-nav a {
+  white-space: nowrap;
+}
+@media (max-width: 1400px) {
+  .desktop-nav {
+    gap: 18px;
+  }
+}
+@media (min-width: 1001px) and (max-width: 1260px) {
+  .desktop-nav {
+    gap: 16px;
+  }
+  .desktop-nav a::before {
+    content: none;
+  }
+}
 .nav-actions {
   font-size: 13px;
 }
