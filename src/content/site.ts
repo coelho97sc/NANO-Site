@@ -1,5 +1,5 @@
 const repository = "https://github.com/coelho97sc/Nano_Assistant";
-const version = "0.4.0-beta.3";
+const version = "0.4.0-beta.4";
 
 export const site = {
   name: "NANO",
