@@ -16,9 +16,24 @@ All product claims are based on the public [Nano_Assistant repository](https://g
 - [Beta guide](https://github.com/coelho26101009-source/Nano_Assistant/blob/main/docs/BETA_GUIDE.md): bundled runtime, separate Ollama/API setup, optional voice dependencies.
 - [Release checklist](https://github.com/coelho26101009-source/Nano_Assistant/blob/main/docs/PUBLIC_RELEASE_CHECKLIST.md) and [releasing](https://github.com/coelho26101009-source/Nano_Assistant/blob/main/docs/RELEASING.md): pending validation and release maturity. No formal roadmap is present; site describes documented open work, not dated commitments.
 
+### What NANO asks about (checked 2026-12-28, at the tag `v0.4.0-beta.4`)
+
+The three lists in Privacy & security follow the code of the version people download, not `main`:
+
+- Without asking / asks first: the default decision of each tool in `core/policy_engine.py` and `core/permission_manager.py`. Only the ones a visitor would recognise are listed.
+- Never a command line: no such tool exists (`core/capabilities.py`), and the app launcher refuses `cmd`, PowerShell and Windows Terminal (`core/pc_control/applications.py`).
+- Never a permission for good: the widest grant is the current task (`core/permission_manager.py`).
+- No telemetry, analytics or crash reports: `PRIVACY.md`.
+
+The Gemini age and free-tier note in the FAQ comes from the [Gemini API terms](https://ai.google.dev/gemini-api/terms), read on the same day.
+
 ## Source conflicts handled
 
 Older search-engine cached README content is obsolete. Use the commit-pinned public raw files. Privacy and Security still contain isolated obsolete wording saying no release/artifact exists; the current release and Beta guide take precedence for release status. Public screenshots still display an older internal version: keep them unaltered and disclose this in their caption. Voice overlay listening state was simulated in Electron; do not imply a live microphone test.
+
+## Nubi
+
+`src/components/nubi-drawing.js` is a byte-for-byte copy of `electron/overlay/nubi.js` in Nano_Assistant (commit `ee99ea1`, Git blob `ca13d1c`), the single drawing the app and its island share. To update it, copy the file again. Nubi and the "George · Butler" voice are on the application's `main` and not in `v0.4.0-beta.4` (neither word appears in that tag); when a release includes them, change `mascot` and `roadmap` in both locales and the two checks in `scripts/verify.mjs`.
 
 ## Assets
 

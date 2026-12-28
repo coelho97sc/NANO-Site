@@ -110,7 +110,7 @@ html[data-motion="static"] .showcase-sticky {
     top: 112px;
   }
   .showcase-sticky .screenshot-frame {
-    width: min(100%, calc((100svh - 340px) * 1.860465));
+    width: min(100%, calc((100svh - 350px) * 1.860465));
     margin-inline: auto;
     height: auto;
     aspect-ratio: 1920 / 1032;

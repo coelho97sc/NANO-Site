@@ -10,5 +10,7 @@ export default defineConfig([
     ".research/**",
     "artifacts/**",
     "next-env.d.ts",
+    // An exact copy of the app's drawing: it is changed there, never here.
+    "src/components/nubi-drawing.js",
   ]),
 ]);

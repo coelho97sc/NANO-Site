@@ -130,6 +130,241 @@ async function checkHeader(path) {
   await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
 }
 
+// Nubi is the app's own drawing (one cloud outline, six faces, none of the old
+// cheeks or tongue), and she and the Butler voice are only ever announced for
+// the next Beta: neither is in RELEASE.
+async function checkNubi(path, { next, absent, butler }) {
+  const found = await page.evaluate(() => {
+    const nubi = [...document.querySelectorAll("#nubi svg.nubi")];
+    // Where a word is said, structured data and image texts included.
+    const says = (word) =>
+      [
+        ...document.querySelectorAll(
+          "main > *, footer, script[type*='ld+json']",
+        ),
+      ]
+        .filter((part) =>
+          new RegExp(word, "i").test(
+            part.textContent +
+              [...part.querySelectorAll("[alt], [aria-label]")]
+                .map((e) => `${e.getAttribute("alt")} ${e.ariaLabel}`)
+                .join(" "),
+          ),
+        )
+        .map((part) => part.id || part.className || part.type);
+    return {
+      moods: nubi.map((svg) => svg.classList[1]),
+      outlines: [
+        ...new Set(
+          nubi.map((svg) =>
+            svg.querySelector("path.nubi__edge")?.getAttribute("d"),
+          ),
+        ),
+      ],
+      old: nubi.some((svg) => /#8DB8FF|#F08DA0/i.test(svg.innerHTML)),
+      alerts: nubi.filter((svg) => svg.querySelector(".nubi__alert")).length,
+      states: [...document.querySelectorAll("#nubi li h3")].map(
+        (h) => h.textContent,
+      ),
+      section: document.querySelector("#nubi")?.textContent ?? "",
+      roadmap: [...document.querySelectorAll(".roadmap-row")].map(
+        (r) => r.textContent,
+      ),
+      nubiIn: says("nubi"),
+      butlerIn: says("butler"),
+      meta: [
+        document.title,
+        ...[...document.querySelectorAll("meta")].map((m) => m.content),
+      ].filter((text) => /nubi|butler/i.test(text)),
+    };
+  });
+  check(`Nubi on ${path} is the app's drawing, with its six faces`, () => {
+    assert.deepEqual(
+      found.moods,
+      ["calm", "listening", "thinking", "speaking", "done", "error"].map(
+        (mood) => `nubi--${mood}`,
+      ),
+    );
+    assert.equal(found.outlines.length, 1);
+    assert.match(found.outlines[0], /^M19\.5 83A15\.5 15\.5 /);
+    assert.equal(found.old, false, "old cheeks or tongue");
+    assert.equal(found.alerts, 1, "only the problem face carries the warning");
+    assert.equal(new Set(found.states).size, 6, "each face is named in words");
+  });
+  check(`Nubi and Butler on ${path} are the next Beta, not ${RELEASE}`, () => {
+    assert.match(found.section, next);
+    assert.ok(found.section.includes(absent), `section must say "${absent}"`);
+    const rows = found.roadmap.filter((row) => /nubi|butler/i.test(row));
+    assert.equal(rows.length, 1, "one roadmap entry announces both");
+    assert.match(rows[0], next);
+    assert.match(rows[0], butler);
+    assert.ok(rows[0].includes(RELEASE), "and says which version has neither");
+    assert.deepEqual(found.nubiIn, ["nubi", "section container development"]);
+    assert.deepEqual(found.butlerIn, ["section container development"]);
+    assert.deepEqual(found.meta, []);
+  });
+}
+
+// What a first-time visitor needs before downloading, in the first screen; and
+// what NANO asks about, in the privacy section.
+async function checkClarity(path, { needs, asks }) {
+  const found = await page.evaluate(() => ({
+    hero: document.querySelector(".hero-copy").innerText,
+    bottom:
+      document.querySelector(".hero-meta").getBoundingClientRect().bottom +
+      scrollY,
+    asks: document.querySelector(".consent-asks")?.innerText ?? "",
+    never: document.querySelectorAll(".consent-never li").length,
+    words: document.querySelector("main").innerText,
+  }));
+  check(`Hero on ${path} says what NANO does and needs`, () => {
+    for (const words of needs) assert.match(found.hero, words);
+    assert.ok(found.bottom < 1000, `requirements end at ${found.bottom}px`);
+  });
+  check(
+    `Privacy on ${path} lists what asks first and what never happens`,
+    () => {
+      for (const words of asks) assert.match(found.asks, words);
+      assert.ok(found.never >= 3);
+    },
+  );
+  check(`One name for the AI service on ${path}`, () =>
+    assert.doesNotMatch(
+      found.words,
+      /provedor|fornecedor|failover|AI provider|cloud provider/i,
+    ),
+  );
+}
+
+// Every text between the menu and the footer: at least 12px, sentences at least 13px, and 4.5:1
+// (3:1 when large) against the lightest smoke the backdrop can draw, which axe
+// cannot see because it is a canvas. #14203F is backdrop.tsx at its maximum:
+// base + smoke (f = .97) + pointer glow.
+async function checkReading(path, width) {
+  const texts = await page.evaluate(() => {
+    const lum = (rgb) =>
+      rgb.reduce((sum, value, i) => {
+        const c = value / 255;
+        const l = c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+        return sum + l * [0.2126, 0.7152, 0.0722][i];
+      }, 0);
+    const smoke = lum([0x14, 0x20, 0x3f]);
+    const out = [];
+    const walker = document.createTreeWalker(
+      document.querySelector("main"),
+      NodeFilter.SHOW_TEXT,
+    );
+    while (walker.nextNode()) {
+      const text = walker.currentNode.textContent.trim();
+      const element = walker.currentNode.parentElement;
+      if (!text || !element.checkVisibility()) continue;
+      if (
+        element.closest(
+          ".button-primary, .visually-hidden, .marquee, noscript, script, style",
+        )
+      )
+        continue;
+      const style = getComputedStyle(element);
+      const color = style.color
+        .match(/[\d.]+/g)
+        .slice(0, 3)
+        .map(Number);
+      out.push({
+        text: text.slice(0, 48),
+        size: parseFloat(style.fontSize),
+        sentence: text.length > 60,
+        contrast: (lum(color) + 0.05) / (smoke + 0.05),
+      });
+    }
+    return out;
+  });
+  const bad = (test) => [
+    ...new Set(
+      texts
+        .filter(test)
+        .map((t) => `${t.size}px ${t.contrast.toFixed(2)}:1 ${t.text}`),
+    ),
+  ];
+  check(
+    `Text on ${path} at ${width}px is never under 12px, sentences 13px`,
+    () => {
+      assert.ok(texts.length > 150, `only ${texts.length} texts measured`);
+      assert.deepEqual(
+        bad((t) => t.size < (t.sentence ? 13 : 12)),
+        [],
+      );
+    },
+  );
+  check(`Text on ${path} at ${width}px keeps 4.5:1 over the smoke`, () =>
+    assert.deepEqual(
+      bad((t) => t.contrast < (t.size >= 24 ? 3 : 4.5)),
+      [],
+    ),
+  );
+}
+
+// Titles keep clear of what follows, and the first line of the hero reaches
+// both edges on a phone.
+async function checkSpacing(path) {
+  const gaps = await page.evaluate(() => {
+    const box = (selector) =>
+      document.querySelector(selector).getBoundingClientRect();
+    const hero = box(".hero"),
+      line = box(".hero-topline");
+    return {
+      phone: box(".phone-intro").top - box("#phone-heading").bottom,
+      modes: box("#modes-heading").top - box("#modes .eyebrow").bottom,
+      topline: Math.abs(hero.right - line.right),
+      clipped: [...document.querySelectorAll(".roadmap-status")]
+        .filter((e) => e.scrollWidth > e.clientWidth)
+        .map((e) => e.textContent),
+    };
+  });
+  check(`Titles and labels have their room on ${path}`, () => {
+    assert.ok(gaps.phone >= 20, `phone title to text: ${gaps.phone}px`);
+    assert.ok(gaps.modes >= 20, `modes label to title: ${gaps.modes}px`);
+    assert.ok(gaps.topline < 1, `hero line ends ${gaps.topline}px short`);
+    assert.deepEqual(gaps.clipped, []);
+  });
+}
+
+const ENGLISH = {
+  next: /next beta/i,
+  absent: `not in ${RELEASE}`,
+  butler: /“Butler”, a calmer offline voice in English/,
+  needs: [
+    /chats, remembers .* tasks on your PC/,
+    /Windows 10\/11/,
+    /AI key or Ollama/,
+  ],
+  asks: [/Closing windows/, /deleting files/, /screenshot/],
+};
+const PORTUGUESE = {
+  next: /próxima beta/i,
+  absent: `Não está na ${RELEASE}`,
+  butler: /“Butler”, uma voz offline mais calma, em inglês/,
+  needs: [
+    /Conversa, lembra-se .* tarefas no teu PC/,
+    /Windows 10\/11/,
+    /chave de IA grátis ou do Ollama/,
+  ],
+  asks: [
+    /Fechar janelas/,
+    /apagar ficheiros/,
+    /Capturar o ecrã/,
+  ],
+};
+async function checkPage(path, copy) {
+  await checkNubi(path, copy);
+  await checkClarity(path, copy);
+  for (const width of [1440, 768, 390]) {
+    await page.setViewportSize({ width, height: 1000 });
+    await checkReading(path, width);
+  }
+  await checkSpacing(path);
+  await page.setViewportSize({ width: 1440, height: 1000 });
+}
+
 async function scrollAll() {
   for (const selector of [
     "#product",
@@ -185,6 +420,7 @@ try {
   }));
   await checkRelease("/");
   await checkHeader("/");
+  await checkPage("/", ENGLISH);
   check("SEO, social image and structured data", () => {
     assert.ok(metadata.description);
     assert.ok(metadata.ogImage?.includes("opengraph-image"));
@@ -465,6 +701,7 @@ try {
   }));
   await checkRelease("/pt");
   await checkHeader("/pt");
+  await checkPage("/pt", PORTUGUESE);
   check("Portuguese page at /pt", () => {
     assert.equal(portuguese.lang, "pt-PT");
     assert.match(portuguese.title, /Assistente pessoal/);

@@ -63,12 +63,17 @@ export const en = {
     based: "Made in Porto, Portugal",
     eyebrow: "NANO · AI assistant for Windows",
     title: ["Your personal", "assistant."],
-    tagline: ["Local when you want.", "Cloud when you need."],
+    description:
+      "It chats, remembers what matters and handles tasks on your PC, by text or by voice. You choose a local model or a cloud AI service. Sensitive actions ask you first.",
     download: "Download for Windows",
     github: "View on GitHub",
-    meta: ["Free and open source", "Windows 10/11 x64"],
+    meta: [
+      "Free and open source",
+      "Windows 10/11 x64",
+      "Needs a free AI key or Ollama",
+    ],
     discover: "Meet NANO",
-    motto: "Your computer. Your context. Your choice.",
+    motto: "Local when you want. Cloud when you need.",
     artCaption: "Intelligence. With presence.",
   },
   product: {
@@ -82,13 +87,14 @@ export const en = {
     voiceEyebrow: "A quiet presence",
     voiceLead: "The conversation comes with you.",
     shortcutLabel: "Control plus Shift plus Space",
+    spaceKey: "Space",
     voiceNote: [
       "Listening state recorded with demo data.",
       "Speech recognition on the PC installs in one click.",
     ],
     openCapture: "Open full capture",
     assetNote:
-      "Official captures of NANO from a demo profile with fictional data.",
+      "Official captures from a demo profile with fictional data, taken in an earlier beta.",
     noscript: "The other captures are available in the",
     noscriptLink: "official repository",
   },
@@ -151,7 +157,7 @@ export const en = {
     title: ["The intelligence changes.", "You stay in control."],
     intro: [
       "Choose where NANO thinks, with clear paths",
-      "to your local model and your cloud providers.",
+      "to your local model and your cloud AI services.",
     ],
     path: "Path",
     items: [
@@ -161,10 +167,10 @@ export const en = {
         title: "LOCAL",
         subtitle: "Your PC. Your model.",
         description:
-          "Chat with local models through Ollama. Requests to the model stay on your computer, with no cloud AI provider involved.",
+          "Chat with local models through Ollama. Requests to the model stay on your computer, with no cloud AI service involved.",
         path: ["You", "Ollama", "Answer"],
         footnote: "Needs Ollama and a model, installed separately.",
-        tag: "On-device inference",
+        tag: "Runs on your PC",
       },
       {
         id: "auto",
@@ -172,10 +178,10 @@ export const en = {
         title: "AUTO",
         subtitle: "Continuity, with judgement.",
         description:
-          "Starts with your preferred cloud. If needed, it tries your other available providers, with Ollama as the last resort.",
+          "Starts with your preferred cloud. If it fails, NANO tries the other AI services you set up, with Ollama as the last resort.",
         path: ["Preferred cloud", "Alternatives", "Ollama"],
         footnote: "Respects availability and limits. Every attempt is logged.",
-        tag: "Controlled failover",
+        tag: "Moves on if one fails",
       },
       {
         id: "cloud",
@@ -183,15 +189,15 @@ export const en = {
         title: "CLOUD",
         subtitle: "The cloud you chose.",
         description:
-          "Uses only your preferred cloud provider. If it is unavailable, NANO tells you. It does not switch provider or fall back to Ollama.",
+          "Uses only your preferred cloud AI service. If it is unavailable, NANO tells you. It does not switch to another one or to Ollama.",
         path: ["You", "Chosen cloud", "Answer"],
         footnote: "Groq, Mistral or Google Gemini. Needs your own API key.",
-        tag: "An explicit choice",
+        tag: "One service only",
       },
     ],
     caveatStrong: "LOCAL refers to the language model.",
     caveat:
-      "With the default voice, spoken replies send text to Microsoft, even in LOCAL; an offline voice you can install is used first in LOCAL. Web browsing requests use the network too. In AUTO, more than one provider may receive a request during failover.",
+      "With the default voice, spoken replies send text to Microsoft, even in LOCAL; an offline voice you can install is used first in LOCAL. Web browsing requests use the network too. In AUTO, more than one AI service may receive the same request, when the first one fails.",
     caveatLink: "Read more about privacy",
   },
   brain: {
@@ -267,7 +273,7 @@ export const en = {
         number: "01",
         title: "You know where the context goes.",
         description:
-          "LOCAL uses the model on your PC. In AUTO and CLOUD, messages, relevant context and tool results may be sent to the provider. In AUTO, an attempt that failed may already have received that data.",
+          "LOCAL uses the model on your PC. In AUTO and CLOUD, messages, relevant context and tool results may be sent to the AI service. In AUTO, an attempt that failed may already have received that data.",
       },
       {
         number: "02",
@@ -282,6 +288,38 @@ export const en = {
           "On Windows, the keys NANO stores are protected with DPAPI, separate from your conversations. The interface only gets a masked hint, never the full key.",
       },
     ],
+    consent: {
+      label: "What NANO does on your PC, by default",
+      groups: [
+        {
+          id: "goes",
+          title: "Without asking",
+          items: [
+            "Opens apps and arranges windows",
+            "Changes the volume and the brightness",
+            "Finds a file by its name",
+          ],
+        },
+        {
+          id: "asks",
+          title: "Asks you first",
+          items: [
+            "Closing windows, restarting or shutting down",
+            "Creating, moving, renaming or deleting files",
+            "Taking a screenshot or looking at the screen",
+          ],
+        },
+        {
+          id: "never",
+          title: "Never",
+          items: [
+            "Opens a command line: there is no PowerShell or terminal tool to approve",
+            "Keeps a permission for good: a yes covers one action or, at most, the task in hand",
+            "Sends telemetry, analytics or crash reports",
+          ],
+        },
+      ],
+    },
     trust:
       "The project has security boundaries and dedicated tests. It is still a beta, with documented limitations.",
     privacyLink: "Privacy",
@@ -289,8 +327,8 @@ export const en = {
     disclosure: "What should I know about voice, memory and tools?",
     disclosureText: [
       "By default, spoken replies use Microsoft Edge TTS: the text to read leaves your computer. You can install an offline voice, which LOCAL mode uses first, or turn spoken replies off in Settings → Voice. An ElevenLabs voice, with your own key, is optional and also sends the text out. Transcription, when set up, is local.",
-      "Tool results, such as text from a file or the clipboard, can become part of the context sent to the provider. Deleting a conversation does not delete the long-term memories taken from it: those are managed separately, in Memory.",
-      "Seeing the screen is off until you turn it on in Settings → Privacy, and it asks every time. In AUTO and CLOUD the picture goes to your cloud vision provider; in LOCAL only a model on your PC sees it.",
+      "Tool results, such as text from a file or the clipboard, can become part of the context sent to the AI service. Deleting a conversation does not delete the long-term memories taken from it: those are managed separately, in Memory.",
+      "Seeing the screen is off until you turn it on in Settings → Privacy, and it asks every time. In AUTO and CLOUD the picture goes to a cloud AI service that reads images; in LOCAL only a model on your PC sees it.",
     ],
   },
   story: {
@@ -323,13 +361,13 @@ export const en = {
         status: "NOW",
         current: true,
         title: `Beta ${site.version}`,
-        text: "“Hey Nano” by voice, an island that stays hidden until it is needed, a 3D Second Brain, deep research with sources, memory of old conversations, the phone camera, encrypted access away from home and automatic updates. The latest update adds notices that speak first without nagging, several tasks in one go and an offline natural voice, and fixes speech recognition.",
+        text: "The version you can download today. What it brought is in “New in Beta 4”, above.",
       },
       {
         status: "NEXT",
         current: false,
-        title: "Coming next.",
-        text: "A signed installer, the Android app on the Play Store, and more of NANO on the phone away from home.",
+        title: "The next Beta, and after.",
+        text: `In the next Beta: Nubi, NANO's mascot, and “Butler”, a calmer offline voice in English. They are not in ${site.version}. After that: a signed installer, the Android app on the Play Store, and more of NANO on the phone away from home.`,
       },
       {
         status: "EVOLVING",
@@ -352,7 +390,7 @@ export const en = {
     items: [
       {
         q: "Is NANO free?",
-        a: "Yes. NANO is free and open source under the Apache 2.0 licence. If you use a cloud provider, your API key follows that provider's own limits and pricing. LOCAL mode with Ollama has no provider costs.",
+        a: "Yes. NANO is free and open source under the Apache 2.0 licence. If you use a cloud AI service, your key follows that service's own limits and pricing. LOCAL mode with Ollama has no usage fees.",
       },
       {
         q: "Which languages does NANO speak?",
@@ -364,7 +402,7 @@ export const en = {
       },
       {
         q: "Which AI models can I use?",
-        a: "Local models through Ollama, or cloud models from Groq, Mistral or Google Gemini with your own API key. You only need one of these to start.",
+        a: "Local models through Ollama, or cloud models from Groq, Mistral or Google Gemini with your own key. You only need one of these to start. Each service has its own rules: on the free tier of the Gemini API, for example, Google may use what you send to improve its products.",
       },
       {
         q: "Why does Windows show a warning when I install it?",
@@ -372,7 +410,7 @@ export const en = {
       },
       {
         q: "Where are my conversations stored?",
-        a: "On your PC, in %LOCALAPPDATA%\\NanoAssistant, together with your memories and settings. API keys are protected with Windows DPAPI. In CLOUD and AUTO, the messages you send go to the provider you use.",
+        a: "On your PC, in %LOCALAPPDATA%\\NanoAssistant, together with your memories and settings. API keys are protected with Windows DPAPI. In CLOUD and AUTO, the messages you send go to the AI service you use.",
       },
       {
         q: "Is there a phone app?",
@@ -563,28 +601,42 @@ export const en = {
     eyebrow: "Meet Nubi · Coming in the next Beta",
     title: ["A little cloud", "that keeps you company."],
     intro:
-      "Nubi is NANO's mascot: a small white-and-blue cloud, as soft as the N symbol. She lives on the island, in the chat and in voice mode, and her face shows what NANO is really doing.",
-    label: "Nubi, NANO's mascot",
+      "Nubi is NANO's mascot: a small white-and-blue cloud, as soft as the N symbol. Each of her six faces is a state NANO is really in, always written in words beside her.",
+    availability: `She arrives with the next Beta. She is not in ${site.version}, the version you can download today.`,
+    label: "Nubi's six faces",
     moods: [
       {
+        id: "calm",
+        title: "Calm",
+        text: "Nothing is running. She waits for you on the home screen.",
+      },
+      {
         id: "listening",
-        label: "LISTENING",
-        title: "All ears.",
-        text: "In voice mode she listens with you. On the island the microphone itself stays visible, so you always know it is open.",
+        title: "Listening",
+        text: "In voice mode. The island keeps showing the microphone, so you know it is open.",
       },
       {
         id: "thinking",
-        label: "THINKING",
-        title: "Working it out.",
-        text: "While an answer is on its way, Nubi thinks, on the island and next to the reply in the chat.",
+        title: "Thinking",
+        text: "Your answer is on its way.",
       },
       {
-        id: "happy",
-        label: "SPEAKING",
-        title: "Happy to help.",
-        text: "When NANO answers out loud she smiles. Prefer the plain N? One switch in Settings turns her off.",
+        id: "speaking",
+        title: "Speaking",
+        text: "NANO is reading the answer out loud.",
+      },
+      {
+        id: "done",
+        title: "Done",
+        text: "The answer has just finished.",
+      },
+      {
+        id: "error",
+        title: "Problem",
+        text: "Something failed. An amber mark, and never a smile.",
       },
     ],
+    note: "Prefer the plain N? One switch in Settings will turn her off.",
   },
   footer: {
     back: "NANO — back to top",

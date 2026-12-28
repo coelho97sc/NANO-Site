@@ -305,7 +305,7 @@
   html[data-cinema="on"] .modes-section > .centered .eyebrow {
     justify-content: flex-start;
   }
-  html[data-cinema="on"] .modes-section > .centered > p {
+  html[data-cinema="on"] .modes-section > .centered > p:not(.eyebrow) {
     margin: 25px 0 0;
   }
   html[data-cinema="on"] .modes-section .desktop-break {
