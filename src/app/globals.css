@@ -497,11 +497,6 @@ h3 {
   width: 15px;
   transform: rotate(90deg);
 }
-.hero-index {
-  font-variant-numeric: tabular-nums;
-  font-size: 11px;
-  letter-spacing: 0.12em;
-}
 .showcase-tabs {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -1261,9 +1256,9 @@ kbd {
   color: #aeb9c9;
   margin-top: 23px;
 }
-.download-meta span + span:before {
+.download-meta span:not(:last-child)::after {
   content: "·";
-  margin-right: 18px;
+  margin-left: 18px;
   color: #667287;
 }
 .download-main .download-destination {
@@ -1582,9 +1577,6 @@ kbd {
     gap: 7px;
     font-size: 11px;
   }
-  .hero-bottom > span:not(.hero-index) {
-    font-size: 11px;
-  }
   .section {
     padding-block: 85px;
   }
@@ -1881,14 +1873,11 @@ kbd {
     padding-top: 12px;
     font-size: 11px;
   }
-  .hero-bottom > span:not(.hero-index) {
+  .hero-bottom > span {
     display: none;
   }
   .hero-bottom a {
     gap: 14px;
-  }
-  .hero-bottom .hero-index {
-    font-size: 11px;
   }
   .section {
     padding-block: 72px;
@@ -2342,8 +2331,8 @@ kbd {
     font-size: 11px;
     margin-top: 20px;
   }
-  .download-meta span + span:before {
-    margin-right: 8px;
+  .download-meta span:not(:last-child)::after {
+    margin-left: 8px;
   }
   .download-main .download-destination {
     font-size: 11px;

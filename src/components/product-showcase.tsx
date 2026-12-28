@@ -96,7 +96,7 @@ export function ProductShowcase({
                       <span>+</span>
                       <kbd>Shift</kbd>
                       <span>+</span>
-                      <kbd>Space</kbd>
+                      <kbd>{t.spaceKey}</kbd>
                     </div>
                   </div>
                 )}

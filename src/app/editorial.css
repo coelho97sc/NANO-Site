@@ -9,8 +9,10 @@
   --surface: #0c0c0d;
   --surface-raised: #111113;
   --text: #ededeb;
-  --muted: #8b8b88;
-  --quiet: #82827e;
+  /* Both stay readable on the lightest smoke the backdrop can draw, not only
+     on black (scripts/verify.mjs has the numbers). */
+  --muted: #9a9a96;
+  --quiet: #8e8e8a;
   --blue: #a5c8ff;
   --accent: #a5c8ff;
   --line: rgba(237, 237, 235, 0.12);
@@ -119,7 +121,6 @@ h3 {
 .repo-label,
 .roadmap-status,
 .art-caption,
-.hero-index,
 .slide-number,
 .capability-number,
 .privacy-number,
@@ -350,17 +351,26 @@ h3 {
 .hero-description {
   margin-top: 36px;
   color: var(--muted);
-  font-size: clamp(18px, 1.6vw, 22px);
-  line-height: 1.45;
+  font-size: clamp(17px, 1.4vw, 20px);
+  line-height: 1.5;
+  max-width: 32em;
+  text-wrap: balance;
 }
 .hero-actions {
   margin-top: 36px;
 }
 .hero-meta {
-  font-family: var(--mono);
-  font-size: 11px;
-  text-transform: uppercase;
-  color: var(--quiet);
+  list-style: none;
+  flex-wrap: wrap;
+  gap: 4px 11px;
+  padding: 0;
+  margin-bottom: 0;
+  font-size: 14px;
+  color: var(--muted);
+}
+.hero-meta li + li::before {
+  content: "·";
+  margin-right: 11px;
 }
 .hero-art:before {
   background: radial-gradient(
@@ -629,31 +639,330 @@ html[data-cursor="off"] .cursor {
   }
 }
 
-/* ───────── Nubi, the mascot ───────── */
-.mascot-still {
-  height: 180px;
+/* ── Nubi, the mascot: six still portraits (the drawing is nubi-drawing.js) ── */
+.mascot-moods {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
 }
-.mascot-still .nubi {
-  width: 150px;
-  height: 150px;
+.mascot-moods > li {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 18px 22px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: rgba(237, 237, 235, 0.015);
+}
+.mascot-moods h3 {
+  font-size: 19px;
+}
+.mascot-moods p {
+  margin-top: 6px;
+  color: var(--muted);
+}
+.mascot-section .section-heading strong {
+  color: var(--text);
+  font-weight: 500;
+}
+.mascot-section .section-note {
+  margin-top: 28px;
+}
+.nubi {
+  flex: none;
   overflow: visible;
-  filter: drop-shadow(0 18px 24px rgba(60, 110, 230, 0.25));
-  animation: nubi-float 4s ease-in-out infinite;
 }
-.mascot-moods > li:nth-child(2) .nubi { animation-delay: -1.3s; }
-.mascot-moods > li:nth-child(3) .nubi { animation-delay: -2.6s; }
-.mascot-still .nubi * {
-  transform-box: fill-box;
-  transform-origin: center;
+.nubi__edge {
+  fill: none;
+  stroke: none;
 }
-.mascot-still .nubi__waves { animation: nubi-wave 1.2s ease-in-out infinite; }
-.mascot-still .nubi__dots circle { animation: nubi-dot 1.2s ease-in-out infinite; }
-.mascot-still .nubi__dots circle:nth-child(2) { animation-delay: 0.2s; }
-.mascot-still .nubi__dots circle:nth-child(3) { animation-delay: 0.4s; }
-@keyframes nubi-float { 50% { transform: translateY(-6px); } }
-@keyframes nubi-wave { 50% { opacity: 0.3; } }
-@keyframes nubi-dot { 50% { transform: translateY(-6px); opacity: 0.35; } }
-@media (prefers-reduced-motion: reduce) {
-  .mascot-still .nubi,
-  .mascot-still .nubi * { animation: none !important; }
+.nubi__alert {
+  fill: #f2c14e;
+}
+@media (max-width: 1000px) {
+  .mascot-moods {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 700px) {
+  .mascot-moods {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .mascot-moods > li {
+    padding: 12px 18px;
+  }
+  .mascot-moods .nubi {
+    width: 76px;
+    height: 76px;
+  }
+}
+
+/* ── Reading sizes ────────────────────────────────────────────────────────
+   Three sizes for everything that is not a title, the same on every screen:
+   15px to read, 13px for notes and captions, 12px for the mono labels.
+   Before, most sentences were 11 to 13px and got smaller on small screens. */
+.showcase-description,
+.brain-details p,
+.mode-subtitle,
+.mode-description,
+.capabilities-intro > p:not(.eyebrow),
+.capability p,
+.whats-new-grid p,
+.island-states p,
+.mascot-moods p,
+.phone-points p,
+.privacy-grid p,
+.consent li,
+.trust-strip > p,
+.privacy-disclosure > div,
+.story-copy > p,
+.github-panel > p,
+.roadmap-row p,
+.faq-item p,
+.install-steps p,
+.download-notice p {
+  font-size: 15px;
+  line-height: 1.65;
+}
+.section-heading > p:not(.eyebrow),
+.section-heading > div > p:not(.eyebrow),
+.brain-heading > div > p:not(.eyebrow),
+.phone-intro {
+  font-size: 17px;
+  line-height: 1.65;
+}
+.section-note,
+.brain-section .section-note,
+.capability-list > .section-note,
+.asset-note,
+.showcase-description a,
+.showcase-tabs button,
+.voice-note,
+.brain-figure figcaption,
+.mode-path,
+.mode-footnote,
+.mode-caveat p,
+.availability,
+.whats-new-figures figcaption,
+.island-stage figcaption,
+.phone-figures figcaption,
+.creator-role,
+.creator-handle,
+.creator-note,
+.roadmap-note,
+.development-links > span,
+.download-meta,
+.download-main .download-destination,
+.download-check code,
+.footer-main nav,
+.footer-bottom,
+.footer-beta {
+  font-size: 13px;
+  line-height: 1.65;
+}
+.text-link,
+.trust-strip .text-link,
+.development-links .text-link,
+.roadmap > .text-link,
+.download-check .text-link,
+.brain-heading .text-link,
+.story-copy .text-link,
+.privacy-disclosure summary,
+.hero-actions .button,
+.download-main .button,
+.download-phone {
+  font-size: 14px;
+}
+.small-label,
+.eyebrow,
+.download-main .eyebrow,
+.mode-number,
+.mode-tag,
+.capability-number,
+.privacy-number,
+.repo-label,
+.roadmap-status,
+.notice-label,
+.install-number,
+.art-caption,
+.hero-bottom,
+.showcase-tabs button > span,
+.slide-number > span,
+.keyboard-shortcut,
+kbd {
+  font-size: 12px;
+}
+.mode-number,
+.capability-number,
+.showcase-tabs button > span,
+.slide-number > span,
+.art-caption,
+.footer-bottom {
+  color: var(--quiet);
+}
+.mode-local .mode-number,
+.showcase-tabs button[aria-selected="true"] > span {
+  color: var(--accent);
+}
+/* The three paths line up at the bottom of cards of different length. */
+.mode-description {
+  min-height: 0;
+}
+html:not([data-cinema="on"]) .mode-description {
+  margin-bottom: 24px;
+}
+html:not([data-cinema="on"]) .mode-path {
+  margin-top: auto;
+}
+
+/* ── What NANO does alone, asks about and never does ──────────────────── */
+.consent {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-top: 48px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: rgba(237, 237, 235, 0.015);
+}
+.consent > div {
+  padding: 28px 30px;
+}
+.consent > div + div {
+  border-left: 1px solid var(--line);
+}
+.consent h3 {
+  font-size: 19px;
+}
+.consent-asks h3 {
+  color: var(--accent);
+}
+.consent ul {
+  list-style: none;
+  margin: 14px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 9px;
+}
+.consent li {
+  color: var(--muted);
+  padding-left: 18px;
+  text-indent: -18px;
+}
+.consent li::before {
+  content: "–";
+  display: inline-block;
+  width: 18px;
+  text-indent: 0;
+  color: var(--quiet);
+}
+.trust-strip {
+  margin-top: 18px;
+}
+.trust-strip > p {
+  max-width: 620px;
+}
+@media (max-width: 1000px) {
+  .trust-strip > p {
+    flex: 1 1 calc(100% - 60px);
+  }
+  .consent {
+    grid-template-columns: 1fr;
+    margin-top: 35px;
+  }
+  .consent > div {
+    padding: 22px;
+  }
+  .consent > div + div {
+    border-left: 0;
+    border-top: 1px solid var(--line);
+  }
+}
+
+/* ── Rhythm: one step tighter between sections, room under two titles ─── */
+.section {
+  padding-block: 92px;
+}
+.download-section {
+  padding-top: 72px;
+}
+.centered > .eyebrow {
+  max-width: none;
+  font-size: 12px;
+  line-height: 1.5;
+  margin: 0 0 28px;
+}
+.centered > p:not(.eyebrow) {
+  max-width: 600px;
+  text-wrap: balance;
+}
+.phone-intro {
+  margin-top: 28px;
+}
+.island-states {
+  margin-top: 48px;
+}
+.whats-new-figures {
+  margin-top: 48px;
+}
+@media (min-width: 1700px) {
+  .section {
+    padding-block: 118px;
+  }
+}
+@media (max-width: 1000px) {
+  .section {
+    padding-block: 72px;
+  }
+  .hero-topline {
+    align-self: stretch;
+  }
+  /* A square as wide as a tablet pushed the N a whole screen down. */
+  .hero-art {
+    aspect-ratio: auto;
+    height: 400px;
+    margin: 28px 0 0;
+  }
+}
+@media (max-width: 700px) {
+  .section {
+    padding-block: 56px;
+  }
+  .download-section {
+    padding-top: 35px;
+  }
+  .hero-art {
+    height: 240px;
+    margin: 23px auto 0;
+  }
+  .hero-meta {
+    flex-direction: column;
+    align-items: center;
+  }
+  .hero-meta li + li::before {
+    content: none;
+  }
+  .roadmap-row {
+    flex-direction: column;
+    gap: 14px;
+  }
+  .roadmap-status {
+    align-self: flex-start;
+    padding-inline: 10px;
+  }
+  .whats-new-grid {
+    gap: 28px;
+  }
+  .island-states {
+    gap: 12px;
+    margin-top: 35px;
+  }
+  .island-still {
+    height: auto;
+    min-height: 88px;
+    margin-bottom: 10px;
+  }
 }

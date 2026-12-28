@@ -37,7 +37,7 @@ export function CinemaChapters({
                 <span>+</span>
                 <kbd>Shift</kbd>
                 <span>+</span>
-                <kbd>Space</kbd>
+                <kbd>{t.spaceKey}</kbd>
               </div>
               {/* The capsule flies out of the laptop and settles here. */}
               <div className="cinema-capsule-slot" aria-hidden="true">

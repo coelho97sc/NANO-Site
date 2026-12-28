@@ -30,6 +30,18 @@ export function Privacy({ t: { privacy: t } }: { t: Copy }) {
             </article>
           ))}
         </div>
+        <div className="consent" role="group" aria-label={t.consent.label}>
+          {t.consent.groups.map((group) => (
+            <div key={group.id} className={`consent-${group.id}`}>
+              <h3>{group.title}</h3>
+              <ul>
+                {group.items.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
         <div className="trust-strip">
           <Icon name="shield" />
           <p>{t.trust}</p>

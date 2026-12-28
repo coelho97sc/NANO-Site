@@ -60,12 +60,17 @@ export const pt: Copy = {
     based: "Feito no Porto, Portugal",
     eyebrow: "NANO · Assistente de IA para Windows",
     title: ["O teu assistente", "pessoal."],
-    tagline: ["Local quando queres.", "Cloud quando precisas."],
+    description:
+      "Conversa, lembra-se do que importa e trata de tarefas no teu PC, por texto ou por voz. Escolhes um modelo local ou um serviço de IA na cloud. As ações sensíveis pedem-te autorização primeiro.",
     download: "Descarregar para Windows",
     github: "Ver no GitHub",
-    meta: ["Gratuito e de código aberto", "Windows 10/11 x64"],
+    meta: [
+      "Gratuito e de código aberto",
+      "Windows 10/11 x64",
+      "Precisa de uma chave de IA grátis ou do Ollama",
+    ],
     discover: "Conhece o NANO",
-    motto: "O teu computador. O teu contexto. A tua escolha.",
+    motto: "Local quando queres. Cloud quando precisas.",
     artCaption: "Inteligência. Com presença.",
   },
   product: {
@@ -79,13 +84,14 @@ export const pt: Copy = {
     voiceEyebrow: "Uma presença discreta",
     voiceLead: "A conversa acompanha-te.",
     shortcutLabel: "Control mais Shift mais Espaço",
+    spaceKey: "Espaço",
     voiceNote: [
       "Estado de escuta gravado com dados de demonstração.",
       "O reconhecimento de fala no PC instala-se com um clique.",
     ],
     openCapture: "Abrir captura completa",
     assetNote:
-      "Capturas oficiais do NANO num perfil de demonstração com dados fictícios, com a interface em inglês.",
+      "Capturas oficiais de uma beta anterior, em inglês, num perfil de demonstração com dados fictícios.",
     noscript: "As restantes capturas estão disponíveis no",
     noscriptLink: "repositório oficial",
   },
@@ -94,7 +100,7 @@ export const pt: Copy = {
       id: "home",
       number: "01",
       label: "O teu espaço",
-      name: "Home",
+      name: "Início",
       title: "Uma conversa começa aqui.",
       description:
         "Um espaço tranquilo para pensar, perguntar e dar o próximo passo. Com as tuas conversas sempre à mão.",
@@ -120,7 +126,7 @@ export const pt: Copy = {
       id: "conversation",
       number: "03",
       label: "Com contexto",
-      name: "Conversation",
+      name: "Conversa",
       title: "Lembra-se do que importa.",
       description:
         "Pede ajuda e o NANO usa o que sabe sobre ti. Aqui, um modelo local planeia uma sessão de estudo à volta da tua dificuldade.",
@@ -148,7 +154,7 @@ export const pt: Copy = {
     title: ["A inteligência muda.", "O controlo continua teu."],
     intro: [
       "Escolhe onde o NANO pensa. Com caminhos claros",
-      "para o teu modelo local e para os teus provedores cloud.",
+      "para o teu modelo local e para os teus serviços de IA na cloud.",
     ],
     path: "Percurso",
     items: [
@@ -158,10 +164,10 @@ export const pt: Copy = {
         title: "LOCAL",
         subtitle: "O teu PC. O teu modelo.",
         description:
-          "Conversa com modelos locais através do Ollama. Os pedidos ao modelo ficam no teu computador, sem contactar provedores de IA cloud.",
+          "Conversa com modelos locais através do Ollama. Os pedidos ao modelo ficam no teu computador, sem contactar serviços de IA na cloud.",
         path: ["Tu", "Ollama", "Resposta"],
         footnote: "Requer Ollama e um modelo instalado à parte.",
-        tag: "Inferência no dispositivo",
+        tag: "Corre no teu PC",
       },
       {
         id: "auto",
@@ -169,11 +175,11 @@ export const pt: Copy = {
         title: "AUTO",
         subtitle: "Continuidade, com critério.",
         description:
-          "Começa pela tua cloud preferida. Se necessário, tenta outros provedores configurados e disponíveis, com o Ollama como último recurso.",
+          "Começa pela tua cloud preferida. Se falhar, o NANO tenta os outros serviços de IA que configuraste, com o Ollama como último recurso.",
         path: ["Cloud preferida", "Alternativas", "Ollama"],
         footnote:
           "Respeita disponibilidade e limites. As tentativas ficam registadas.",
-        tag: "Failover controlado",
+        tag: "Se um falhar, tenta outro",
       },
       {
         id: "cloud",
@@ -181,15 +187,15 @@ export const pt: Copy = {
         title: "CLOUD",
         subtitle: "A cloud que escolheste.",
         description:
-          "Usa apenas o teu provedor cloud preferido para responder. Se estiver indisponível, o NANO informa-te: não troca de provedor nem recorre ao Ollama.",
+          "Usa apenas o teu serviço de IA preferido na cloud. Se estiver indisponível, o NANO diz-te: não troca por outro nem recorre ao Ollama.",
         path: ["Tu", "Cloud escolhida", "Resposta"],
         footnote: "Groq, Mistral ou Google Gemini. Requer a tua chave de API.",
-        tag: "Uma escolha explícita",
+        tag: "Um só serviço",
       },
     ],
     caveatStrong: "LOCAL refere-se ao modelo de linguagem.",
     caveat:
-      "Com a voz por omissão, as respostas faladas enviam texto à Microsoft, mesmo em LOCAL; uma voz offline que podes instalar passa a ser a primeira escolha em LOCAL. Pedidos de navegação web também usam a rede. Em AUTO, mais do que um provedor pode receber o pedido durante o failover.",
+      "Com a voz por omissão, as respostas faladas enviam texto à Microsoft, mesmo em LOCAL; uma voz offline que podes instalar passa a ser a primeira escolha em LOCAL. Pedidos de navegação web também usam a rede. Em AUTO, mais do que um serviço de IA pode receber o mesmo pedido, quando o primeiro falha.",
     caveatLink: "Ler mais sobre privacidade",
   },
   brain: {
@@ -251,7 +257,7 @@ export const pt: Copy = {
         title: "Fala. Mesmo fora do chat.",
         label: "VOZ + OVERLAY",
         description:
-          "“Ei Nano”, uma hotkey global, a ilha no topo do ecrã e um modo de voz em ecrã inteiro, em português ou inglês. O NANO pára de ouvir quando acabas de falar, e as respostas faladas começam logo na primeira frase, através do serviço Edge da Microsoft.",
+          "“Ei Nano”, um atalho global, a ilha no topo do ecrã e um modo de voz em ecrã inteiro, em português ou inglês. O NANO deixa de ouvir quando acabas de falar, e as respostas faladas começam logo na primeira frase, através do serviço Edge da Microsoft.",
       },
     ],
     note: "* A disponibilidade depende da configuração. O reconhecimento de fala corre no teu PC e já vem no instalador; o modelo de voz (cerca de 480 MB) descarrega-se uma vez, quando ligas a voz.",
@@ -266,7 +272,7 @@ export const pt: Copy = {
         number: "01",
         title: "Sabes para onde vai o contexto.",
         description:
-          "LOCAL usa o modelo no teu PC. Em AUTO e CLOUD, mensagens, contexto relevante e resultados de ferramentas podem ser enviados ao provedor. Em AUTO, uma tentativa que falhou pode já ter recebido esses dados.",
+          "LOCAL usa o modelo no teu PC. Em AUTO e CLOUD, mensagens, contexto relevante e resultados de ferramentas podem ser enviados ao serviço de IA. Em AUTO, uma tentativa que falhou pode já ter recebido esses dados.",
       },
       {
         number: "02",
@@ -281,6 +287,40 @@ export const pt: Copy = {
           "No Windows, as chaves guardadas pelo NANO são protegidas por DPAPI, separadas das conversas. A interface recebe apenas uma indicação mascarada, não a chave completa.",
       },
     ],
+    consent: {
+      label: "O que o NANO faz no teu PC, por omissão",
+      groups: [
+        {
+          id: "goes",
+          title: "Faz sem perguntar",
+          items: [
+            "Abrir aplicações e arrumar janelas",
+            "Mudar o volume e o brilho",
+            "Encontrar um ficheiro pelo nome",
+          ],
+        },
+        {
+          id: "asks",
+          title: "Pergunta-te primeiro",
+          items: [
+            "Fechar janelas, reiniciar ou desligar o PC",
+            "Criar, mover, mudar o nome ou apagar ficheiros",
+            "Escrever noutra aplicação",
+            "Ler ou mudar a área de transferência",
+            "Capturar o ecrã ou olhar para ele",
+          ],
+        },
+        {
+          id: "never",
+          title: "Nunca faz",
+          items: [
+            "Abrir uma linha de comandos: não há ferramenta de PowerShell nem de terminal para autorizar",
+            "Guardar uma autorização para sempre: um sim vale para uma ação ou, no máximo, para a tarefa em curso",
+            "Enviar telemetria, estatísticas de uso ou relatórios de erros",
+          ],
+        },
+      ],
+    },
     trust:
       "O projeto tem fronteiras de segurança e testes dedicados. Continua em Beta e tem limitações documentadas.",
     privacyLink: "Privacidade",
@@ -288,8 +328,8 @@ export const pt: Copy = {
     disclosure: "O que devo saber sobre voz, memória e ferramentas?",
     disclosureText: [
       "Por omissão, as respostas faladas usam Microsoft Edge TTS: o texto a ler sai do computador. Podes instalar uma voz offline, que o modo LOCAL usa primeiro, ou desligar as respostas faladas em Definições → Voz. A voz ElevenLabs, com a tua chave, é opcional e também envia o texto para fora. A transcrição, quando configurada, é local.",
-      "Resultados de ferramentas, como texto de um ficheiro ou da área de transferência, podem integrar o contexto enviado ao provedor. Apagar uma conversa não apaga as memórias de longo prazo extraídas dela: estas são geridas à parte, na Memória.",
-      "Ver o ecrã está desligado até o ligares em Definições → Privacidade, e pergunta sempre. Em AUTO e CLOUD a imagem vai para o teu provedor de visão na cloud; em LOCAL só um modelo no teu PC a vê.",
+      "Resultados de ferramentas, como texto de um ficheiro ou da área de transferência, podem integrar o contexto enviado ao serviço de IA. Apagar uma conversa não apaga as memórias de longo prazo extraídas dela: estas são geridas à parte, na Memória.",
+      "Ver o ecrã está desligado até o ligares em Definições → Privacidade, e pergunta sempre. Em AUTO e CLOUD a imagem vai para um serviço de IA na cloud que lê imagens; em LOCAL só um modelo no teu PC a vê.",
     ],
   },
   story: {
@@ -323,13 +363,13 @@ export const pt: Copy = {
         status: "AGORA",
         current: true,
         title: `Beta ${site.version}`,
-        text: "“Ei Nano” pela voz, uma ilha escondida até ser precisa, um Segundo Cérebro em 3D, investigação profunda com fontes, memória de conversas antigas, a câmara do telemóvel, acesso cifrado fora de casa e atualizações automáticas. A atualização mais recente traz um NANO que fala primeiro sem ser chato, várias tarefas de uma vez, uma voz natural offline e a correção do reconhecimento de voz.",
+        text: "A versão que podes descarregar hoje. O que trouxe está em “Novo na Beta 4”, mais acima.",
       },
       {
         status: "A SEGUIR",
         current: false,
-        title: "O que vem a seguir.",
-        text: "Instalador assinado, a app Android na Play Store e mais NANO no telemóvel fora de casa.",
+        title: "A próxima Beta, e depois.",
+        text: `Na próxima Beta: a Nubi, a mascote do NANO, e a “Butler”, uma voz offline mais calma, em inglês. Não estão na ${site.version}. Depois: instalador assinado, a app Android na Play Store e mais NANO no telemóvel fora de casa.`,
       },
       {
         status: "A EVOLUIR",
@@ -352,7 +392,7 @@ export const pt: Copy = {
     items: [
       {
         q: "O NANO é gratuito?",
-        a: "Sim. O NANO é gratuito e de código aberto, com licença Apache 2.0. Se usares um provedor cloud, a tua chave de API segue os limites e preços desse provedor. O modo LOCAL com Ollama não tem custos de provedor.",
+        a: "Sim. O NANO é gratuito e de código aberto, com licença Apache 2.0. Se usares um serviço de IA na cloud, a tua chave segue os limites e preços desse serviço. O modo LOCAL com Ollama não tem custos de utilização.",
       },
       {
         q: "Em que línguas fala o NANO?",
@@ -364,7 +404,7 @@ export const pt: Copy = {
       },
       {
         q: "Que modelos de IA posso usar?",
-        a: "Modelos locais através do Ollama, ou modelos cloud da Groq, Mistral ou Google Gemini com a tua chave de API. Basta um destes para começar.",
+        a: "Modelos locais através do Ollama, ou modelos cloud da Groq, Mistral ou Google Gemini com a tua chave. Basta um destes para começar. Cada serviço tem as suas regras: a API do Gemini, por exemplo, pede 18 anos ou mais, e no escalão grátis a Google pode usar o que envias para melhorar os produtos dela.",
       },
       {
         q: "Porque é que o Windows mostra um aviso ao instalar?",
@@ -372,7 +412,7 @@ export const pt: Copy = {
       },
       {
         q: "Onde ficam as minhas conversas?",
-        a: "No teu PC, em %LOCALAPPDATA%\\NanoAssistant, junto com as memórias e as definições. As chaves de API são protegidas pelo DPAPI do Windows. Em CLOUD e AUTO, as mensagens que envias vão para o provedor que usas.",
+        a: "No teu PC, em %LOCALAPPDATA%\\NanoAssistant, junto com as memórias e as definições. As chaves de API são protegidas pelo DPAPI do Windows. Em CLOUD e AUTO, as mensagens que envias vão para o serviço de IA que usas.",
       },
       {
         q: "Há uma app para telemóvel?",
@@ -491,7 +531,7 @@ export const pt: Copy = {
       },
       {
         title: "Privado de raiz.",
-        text: "Liga-se com um código QR, um código de 6 dígitos e um sim no PC. Todas as mensagens vão cifradas de ponta a ponta e só para o teu PC: diretamente no Wi-Fi de casa, ou fora de casa através de um relay cifrado que não as consegue ler. Nenhuma porta é aberta para a internet.",
+        text: "Liga-se com um código QR, um código de 6 dígitos e um sim no PC. Todas as mensagens vão cifradas de ponta a ponta e só para o teu PC: diretamente no Wi-Fi de casa, ou fora de casa através de um reencaminhador cifrado que não as consegue ler. Nenhuma porta é aberta para a internet.",
       },
     ],
     button: "Descarregar para Android (APK)",
@@ -567,28 +607,42 @@ export const pt: Copy = {
     eyebrow: "Conhece a Nubi · Na próxima Beta",
     title: ["Uma pequena nuvem", "que te faz companhia."],
     intro:
-      "A Nubi é a mascote do NANO: uma pequena nuvem branca e azul, macia como o símbolo N. Vive na ilha, no chat e no modo de voz, e a cara dela mostra o que o NANO está mesmo a fazer.",
-    label: "A Nubi, a mascote do NANO",
+      "A Nubi é a mascote do NANO: uma pequena nuvem branca e azul, macia como o símbolo N. Cada uma das seis caras é um estado em que o NANO está mesmo, sempre escrito por palavras ao lado dela.",
+    availability: `Chega na próxima Beta. Não está na ${site.version}, a versão que podes descarregar hoje.`,
+    label: "As seis caras da Nubi",
     moods: [
       {
+        id: "calm",
+        title: "Calma",
+        text: "Nada está a correr. Espera por ti no ecrã inicial.",
+      },
+      {
         id: "listening",
-        label: "A OUVIR",
-        title: "Toda ouvidos.",
-        text: "No modo de voz ouve contigo. Na ilha continua a ver-se o microfone, para saberes sempre quando está aberto.",
+        title: "A ouvir",
+        text: "No modo de voz. A ilha continua a mostrar o microfone, para saberes que está aberto.",
       },
       {
         id: "thinking",
-        label: "A PENSAR",
-        title: "A tratar disso.",
-        text: "Enquanto a resposta não chega, a Nubi pensa, na ilha e ao lado da resposta no chat.",
+        title: "A pensar",
+        text: "A tua resposta vem a caminho.",
       },
       {
-        id: "happy",
-        label: "A FALAR",
-        title: "Contente por ajudar.",
-        text: "Quando o NANO responde em voz alta, ela sorri. Preferes o N de sempre? Um botão nas Definições desliga-a.",
+        id: "speaking",
+        title: "A falar",
+        text: "O NANO está a ler a resposta em voz alta.",
+      },
+      {
+        id: "done",
+        title: "Feito",
+        text: "A resposta acabou agora mesmo.",
+      },
+      {
+        id: "error",
+        title: "Problema",
+        text: "Alguma coisa falhou. Um aviso âmbar, e nunca um sorriso.",
       },
     ],
+    note: "Preferes o N de sempre? Um botão nas Definições vai desligá-la.",
   },
   footer: {
     back: "NANO — voltar ao início",

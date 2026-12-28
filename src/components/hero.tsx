@@ -23,11 +23,7 @@ export function Hero({ t: { hero: t } }: { t: Copy }) {
         <h1 id="hero-heading">
           <Lines lines={t.title} />
         </h1>
-        <p className="hero-description">
-          {t.tagline[0]}
-          <br />
-          {t.tagline[1]}
-        </p>
+        <p className="hero-description">{t.description}</p>
         <div className="hero-actions">
           <DownloadLink href="#download">{t.download}</DownloadLink>
           <a className="button button-secondary" href={site.repository}>
@@ -35,11 +31,11 @@ export function Hero({ t: { hero: t } }: { t: Copy }) {
             {t.github}
           </a>
         </div>
-        <p className="hero-meta">
-          {t.meta[0]}
-          <span>·</span>
-          {t.meta[1]}
-        </p>
+        <ul className="hero-meta">
+          {t.meta.map((item) => (
+            <li key={item}>{item}</li>
+          ))}
+        </ul>
       </div>
       <HeroSymbol caption={t.artCaption} />
       <div className="hero-bottom">
@@ -48,9 +44,6 @@ export function Hero({ t: { hero: t } }: { t: Copy }) {
           <Icon name="arrow" />
         </a>
         <span>{t.motto}</span>
-        <span className="hero-index" aria-hidden="true">
-          01 — 12
-        </span>
       </div>
     </section>
   );
