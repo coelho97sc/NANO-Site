@@ -337,7 +337,7 @@ const ENGLISH = {
     /Windows 10\/11/,
     /AI key or Ollama/,
   ],
-  asks: [/Closing windows/, /deleting files/, /clipboard/, /screenshot/],
+  asks: [/Closing windows/, /deleting files/, /screenshot/],
 };
 const PORTUGUESE = {
   next: /próxima beta/i,
@@ -351,7 +351,6 @@ const PORTUGUESE = {
   asks: [
     /Fechar janelas/,
     /apagar ficheiros/,
-    /área de transferência/,
     /Capturar o ecrã/,
   ],
 };

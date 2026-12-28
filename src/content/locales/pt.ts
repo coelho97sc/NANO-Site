@@ -305,8 +305,6 @@ export const pt: Copy = {
           items: [
             "Fechar janelas, reiniciar ou desligar o PC",
             "Criar, mover, mudar o nome ou apagar ficheiros",
-            "Escrever noutra aplicação",
-            "Ler ou mudar a área de transferência",
             "Capturar o ecrã ou olhar para ele",
           ],
         },
@@ -404,7 +402,7 @@ export const pt: Copy = {
       },
       {
         q: "Que modelos de IA posso usar?",
-        a: "Modelos locais através do Ollama, ou modelos cloud da Groq, Mistral ou Google Gemini com a tua chave. Basta um destes para começar. Cada serviço tem as suas regras: a API do Gemini, por exemplo, pede 18 anos ou mais, e no escalão grátis a Google pode usar o que envias para melhorar os produtos dela.",
+        a: "Modelos locais através do Ollama, ou modelos cloud da Groq, Mistral ou Google Gemini com a tua chave. Basta um destes para começar. Cada serviço tem as suas regras: no escalão grátis da API do Gemini, por exemplo, a Google pode usar o que envias para melhorar os produtos dela.",
       },
       {
         q: "Porque é que o Windows mostra um aviso ao instalar?",

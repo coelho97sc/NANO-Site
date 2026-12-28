@@ -306,8 +306,6 @@ export const en = {
           items: [
             "Closing windows, restarting or shutting down",
             "Creating, moving, renaming or deleting files",
-            "Typing into another app",
-            "Reading or changing the clipboard",
             "Taking a screenshot or looking at the screen",
           ],
         },
@@ -404,7 +402,7 @@ export const en = {
       },
       {
         q: "Which AI models can I use?",
-        a: "Local models through Ollama, or cloud models from Groq, Mistral or Google Gemini with your own key. You only need one of these to start. Each service has its own rules: the Gemini API, for example, asks for users aged 18 or over, and on its free tier Google may use what you send to improve its products.",
+        a: "Local models through Ollama, or cloud models from Groq, Mistral or Google Gemini with your own key. You only need one of these to start. Each service has its own rules: on the free tier of the Gemini API, for example, Google may use what you send to improve its products.",
       },
       {
         q: "Why does Windows show a warning when I install it?",
